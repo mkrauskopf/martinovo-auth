@@ -2,6 +2,11 @@
 
 ## 2026-12-04
 
+- CIMD probe script (`oauth/cimd-tools/probe-clients.js`) — checks that the AS accepts CIMD clients. The clients
+  are static metadata documents (`oauth/cimd-tools/clients/<NN>.json`) served from GitHub. AS validates a CIMD
+  document only after login, so each client runs a real Authorization Code + PKCE flow: the script opens the
+  browser and catches the callback on the port. Outcomes with decoded AT claims are appended to
+  `oauth/cimd-tools/runs/<runId>.jsonl` (git-ignored).
 - DCR registration script (`oauth/dcr-tools/register-clients.js`) — registers `-n <count>` clients sequentially
   via Dynamic Client Registration (RFC 7591). Full registration responses are appended to
   `oauth/dcr-tools/runs/<runId>.jsonl` (git-ignored).

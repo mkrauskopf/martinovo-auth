@@ -196,3 +196,30 @@ node dcr-tools/register-clients.js -n 50
 
 Each registration response is appended to `dcr-tools/runs/<runId>.jsonl` (git-ignored). The script fails fast
 on the first failed registration.
+
+## CIMD Probe Script
+
+`cimd-tools/probe-clients.js` checks that the AS accepts CIMD clients.
+
+The clients are static documents in `cimd-tools/clients/<NN>.json` (`01`–`10`), served from GitHub
+(`raw.githubusercontent.com/.../refs/heads/main/oauth/cimd-tools/clients/<NN>.json`), so they must be pushed to
+`main` first. Each client has:
+
+- a unique name (`Martinovo CIMD Client #<NN>`)
+- redirect URI (`http://localhost:3005/cimd-tools/<NN>/callback`)
+- scope `read:colors`
+
+CIMD has no registration step, and AS shall validate the document only after the user logs in. So each client
+goes through a real Authorization Code + PKCE flow: the script opens the authorize URL in the browser, catches
+the callback on the port, and exchanges the code for an AT. The browser's AS session is reused, so usually only
+the first client needs a full login.
+
+Create `cimd-tools/.env` (see `cimd-tools/.env.example`), then run:
+
+```bash
+node cimd-tools/probe-clients.js -n 10
+```
+
+Each outcome (with decoded AT claims, never the raw token) is appended to `cimd-tools/runs/<runId>.jsonl`
+(git-ignored). The script fails fast on the first failure.
+
