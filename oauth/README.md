@@ -175,3 +175,24 @@ node favorites-linguist/dcr-client.js
 
 Both clients are **public clients** (PKCE, `token_endpoint_auth_method=none`, no client secret). The only
 meaningful difference is the bootstrap: CIMD uses a document, DCR uses a runtime registration round-trip.
+
+## DCR Registration Script
+
+`dcr-tools/register-clients.js` registers a given number of DCR clients with the AS, sequentially.
+
+Each client gets:
+
+- a unique name (`Martinovo DCR Client <runId> #<i>`)
+- redirect URI (`http://localhost:3005/dcr-tools/<runId>/<i>/callback`)
+
+All of them share the same scope. The run ID is the start timestamp.
+
+Create `dcr-tools/.env` with `OAUTH2_ISSUER_URL` and, optionally, `OAUTH2_SCOPE` (defaults to `read:languages`),
+then run:
+
+```bash
+node dcr-tools/register-clients.js -n 50
+```
+
+Each registration response is appended to `dcr-tools/runs/<runId>.jsonl` (git-ignored). The script fails fast
+on the first failed registration.

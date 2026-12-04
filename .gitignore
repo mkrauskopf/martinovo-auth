@@ -15,5 +15,6 @@ node_modules/
 
 # Local runtime artifacts
 **/dcr-registration.json
+**/dcr-tools/runs/
 **/user-languages.json
 **/user-personalities.json

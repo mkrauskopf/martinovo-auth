@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04
+
+- DCR registration script (`oauth/dcr-tools/register-clients.js`) — registers `-n <count>` clients sequentially
+  via Dynamic Client Registration (RFC 7591). Full registration responses are appended to
+  `oauth/dcr-tools/runs/<runId>.jsonl` (git-ignored).
+
 ## 2026-11-26
 
 - Node.js version pinned via `oauth/.nvmrc` (Node 26, the current LTS) for reproducible environments with `nvm use`.
