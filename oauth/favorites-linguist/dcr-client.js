@@ -61,6 +61,7 @@ async function loadOrRegister(registrationEndpoint) {
 
   console.info(`\n📋 Registering client via DCR (RFC 7591)...`)
   console.info(`   POST ${registrationEndpoint}`)
+  console.info(`   Payload:\n${DIM}${JSON.stringify(CLIENT_METADATA, null, 2)}${RESET}`)
 
   const response = await fetch(registrationEndpoint, {
     method: 'POST',
