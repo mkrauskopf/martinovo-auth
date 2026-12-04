@@ -44,8 +44,8 @@ async function loadOrRegister(registrationEndpoint) {
     try {
       const stored = JSON.parse(fs.readFileSync(REGISTRATION_FILE, 'utf8'))
       if (stored.client_id) {
-        console.info(`\n♻️  Reusing existing registration (delete dcr-registration.json to re-register)`)
-        console.info(`   client_id: ${BRIGHT_YELLOW}${stored.client_id}${RESET}`)
+        console.warn(`\n♻️ Reusing existing registration (delete dcr-registration.json to re-register)`)
+        console.warn(` -> reused client_id: ${BRIGHT_YELLOW}${stored.client_id}${RESET}\n`)
         return stored
       }
     } catch {
