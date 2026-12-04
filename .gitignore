@@ -6,4 +6,5 @@
 **/user-personalities.json
 **/dcr-registration.json
 node_modules/
+/.agent/
 /.claude/*local*
