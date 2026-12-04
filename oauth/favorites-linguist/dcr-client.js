@@ -29,9 +29,10 @@ const { createCLI } = require('../cli')
 const { BRIGHT_GREEN, BRIGHT_YELLOW, BRIGHT_CYAN, BOLD, DIM, RESET } = require('../colors')
 
 const REGISTRATION_FILE = path.join(__dirname, 'dcr-registration.json')
+const DEFAULT_CLIENT_NAME = 'Martinovo DCR Tester'
 
 const CLIENT_METADATA = {
-  client_name: 'Martinovo DCR Tester',
+  client_name: process.env.OAUTH2_CLIENT_NAME || DEFAULT_CLIENT_NAME,
   redirect_uris: ['http://localhost:3005/oauth2/callback'],
   grant_types: ['authorization_code'],
   response_types: ['code'],
