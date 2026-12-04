@@ -138,7 +138,8 @@ async function main() {
 
       await renderLanguages(encodedAccessToken)
     } catch (err) {
-      console.error('Error:', err.message)
+      const cause = err.cause?.code || err.cause?.message
+      console.error(`\n❌ ${err.message}${cause && !err.message.includes(cause) ? ` (${cause})` : ''}`)
       process.exit(1)
     }
   })
@@ -146,7 +147,17 @@ async function main() {
 
 async function renderLanguages(accessToken) {
   const url = `${process.env.OAUTH2_LANGUAGES_RESOURCE}/favorite-languages`
-  const response = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } })
+  let response
+  try {
+    response = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } })
+  } catch (err) {
+    throw new Error(
+      `Cannot reach Languages RS at ${url}. Is it running? (${err.cause?.code || err.cause?.message || err.message})`,
+      {
+        cause: err,
+      },
+    )
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}))
