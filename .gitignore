@@ -1,10 +1,19 @@
+# OS, editors, IDEs
 .DS_Store
 /.idea/
+
+# Environment and secrets
 **/.env
 **/.*.env
-**/user-languages.json
-**/user-personalities.json
-**/dcr-registration.json
-node_modules/
+
+# Local Claude tooling
 /.agent/
 /.claude/*local*
+
+# Dependencies
+node_modules/
+
+# Local runtime artifacts
+**/dcr-registration.json
+**/user-languages.json
+**/user-personalities.json
