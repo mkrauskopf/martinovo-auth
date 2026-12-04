@@ -77,7 +77,7 @@ async function loadOrRegister(registrationEndpoint) {
 
   fs.writeFileSync(REGISTRATION_FILE, JSON.stringify(body, null, 2))
   console.info(`\n✅ Registration successful — client_id: ${BRIGHT_YELLOW}${body.client_id}${RESET}`)
-  console.info(`   Saved to ${path.relative(process.cwd(), REGISTRATION_FILE)}`)
+  console.info(`   Saved to ${path.relative(process.cwd(), REGISTRATION_FILE)}\n`)
   return body
 }
 
